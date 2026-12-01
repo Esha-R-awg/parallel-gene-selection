@@ -137,3 +137,21 @@ def test_corrupt_result_file_does_not_crash_the_dashboard(results, tmp_path, mon
     monkeypatch.setenv("GENE_RESULTS_DIR", str(res))
     at = run_page(os.path.join(APP, "pages", "1_HPC_Performance.py"))
     assert not at.exception
+
+
+def test_dashboard_warns_about_a_noisy_baseline(results, tmp_path, monkeypatch):
+    import shutil
+    res = tmp_path / "res"
+    shutil.copytree(results, res)
+    b = pd.read_csv(res / "benchmarks" / "benchmark_lapA.csv")
+    b["laptop_id"] = "noisyLap"
+    seq = (b["implementation"] == "sequential") & (b["workload"] == "real")
+    idx = b[seq].index
+    b.loc[idx[0], "selection_runtime_seconds"] = b.loc[idx[0], "selection_runtime_seconds"] * 3
+    b.to_csv(res / "benchmarks" / "benchmark_noisyLap.csv", index=False)
+    monkeypatch.setenv("GENE_RESULTS_DIR", str(res))
+    at = run_page(os.path.join(APP, "pages", "1_HPC_Performance.py"))
+    assert not at.exception
+    assert any("noisyLap" in w.value and "sequential baseline" in w.value for w in at.warning)
+    at2 = run_page(os.path.join(APP, "pages", "4_Experiment_Comparison.py"))
+    assert not at2.exception and any("noisy" in w.value for w in at2.warning)

@@ -34,6 +34,8 @@ f = C.filter_summary(summ, sel_l, workload, sel_i, sel_w)
 if f.empty or not sel_l:
     st.warning("No results match the selected filters.")
     st.stop()
+for w in C.noise_warnings(summ[summ["laptop_id"].isin(sel_l) & (summ["workload"] == workload)]):
+    st.warning("Measurement quality - " + w)
 if workload != "real":
     st.info("Synthetic workload: the gene matrix is repeated to make the computation larger. "
             "These are supplementary scaling results, not additional patients.")

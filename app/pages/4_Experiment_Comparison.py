@@ -30,6 +30,10 @@ if not summ.empty:
     log_axes = st.sidebar.checkbox("Log axes (runtime)", value=False)
     f = C.filter_summary(summ, sel_l, workload)
     par = f[f["implementation"] != "sequential"]
+    _quality = C.noise_warnings(summ[summ["laptop_id"].isin(sel_l) & (summ["workload"] == workload)])
+    if _quality:
+        st.warning("Some measurements in this selection are noisy, so speedups are uncertain. Details are on the "
+                   "'HPC performance' page.\n\n" + "\n\n".join(_quality[:3]))
     label = "workload: %s" % workload
 
 

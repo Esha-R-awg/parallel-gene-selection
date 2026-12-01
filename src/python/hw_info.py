@@ -21,9 +21,11 @@ OPENMP_VERSIONS = {200505: "2.5", 200805: "3.0", 201107: "3.1", 201307: "4.0",
 
 
 def _run(cmd, timeout=15):
+    """Run a command and return its output. Some tools (e.g. newer Open MPI) print their
+    version on stderr, so stdout and stderr are both used."""
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
-        return (r.stdout or "").strip()
+        return ((r.stdout or "").strip() or (r.stderr or "").strip())
     except Exception:
         return ""
 
@@ -82,8 +84,11 @@ def mpi_version():
     mpirun = shutil.which("mpirun")
     if not mpirun:
         return "not installed"
-    out = _run([mpirun, "--version"]).splitlines()
-    return out[0] if out else "unavailable"
+    for cmd in ([mpirun, "--version"], ["ompi_info", "--version"]):
+        for line in _run(cmd).splitlines():
+            if line.strip():
+                return line.strip()
+    return "installed, version could not be read"
 
 
 def openmp_support():

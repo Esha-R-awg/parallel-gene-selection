@@ -17,7 +17,7 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "python"))
-from analysis import add_workers, summarize  # noqa: E402
+from analysis import add_workers, noise_warnings, summarize  # noqa: E402,F401
 
 PLANNED_LAPTOPS = 3
 

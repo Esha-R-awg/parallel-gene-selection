@@ -185,3 +185,31 @@ def test_wrong_program_is_not_timed_and_run_fails(tiny, tmp_path, monkeypatch):
     df = pd.read_csv(tmp_path / "o" / "benchmark_bad.csv")
     assert "openmp" not in set(df["implementation"])                # the wrong program was never timed
     assert "sequential" in set(df["implementation"])
+
+
+# ----------------------------------------------------------------------------- noise detection + MPI version
+def test_spread_percent_and_noise_warnings():
+    from analysis import noise_warnings
+    rows = (_rows("quiet", "sequential", 1, [0.100, 0.102, 0.101]) + _rows("quiet", "openmp", 2, [0.050, 0.051]) +
+            _rows("noisy", "sequential", 1, [0.10, 0.19, 0.12]) + _rows("noisy", "openmp", 2, [0.05, 0.09]))
+    s = summarize(pd.DataFrame(rows)).set_index(["laptop_id", "implementation"])
+    assert s.loc[("noisy", "sequential"), "spread_percent"] == pytest.approx(90.0)
+    assert s.loc[("quiet", "sequential"), "spread_percent"] == pytest.approx(2.0)
+    warns = noise_warnings(summarize(pd.DataFrame(rows)))
+    assert any("noisy (real): the sequential baseline varied by 90%" in w for w in warns)
+    assert not any(w.startswith("quiet") for w in warns)
+    assert any("noisy" in w and "parallel configurations are noisy" in w for w in warns)
+    assert noise_warnings(pd.DataFrame()) == []
+
+
+def test_run_helper_falls_back_to_stderr():
+    from hw_info import _run
+    assert _run([sys.executable, "-c", "import sys; sys.stderr.write('version 9.9')"]) == "version 9.9"
+    assert _run([sys.executable, "-c", "print('on stdout')"]) == "on stdout"
+
+
+@pytest.mark.skipif(shutil.which("mpirun") is None, reason="Open MPI not installed")
+def test_mpi_version_is_read_when_mpi_exists():
+    from hw_info import mpi_version
+    v = mpi_version()
+    assert v and v not in ("unavailable", "not installed")

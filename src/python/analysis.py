@@ -49,6 +49,7 @@ def summarize(df):
     ).reset_index()
     s["std_s"] = s["std_s"].fillna(0.0)
     s["spread_s"] = s["max_s"] - s["min_s"]
+    s["spread_percent"] = 100.0 * s["spread_s"] / s["min_s"]      # (max - min) / min over the repetitions
 
     base = s[s["implementation"] == "sequential"].set_index(["laptop_id", "workload"])
     t1 = base["min_s"].to_dict()
@@ -67,3 +68,28 @@ def karp_flatt(speedup, p):
     if p <= 1 or not speedup or np.isnan(speedup):
         return np.nan
     return (1.0 / speedup - 1.0 / p) / (1.0 - 1.0 / p)
+
+
+NOISY_SPREAD_PERCENT = 25.0
+
+
+def noise_warnings(s, threshold=NOISY_SPREAD_PERCENT):
+    """Human-readable warnings about unreliable measurements.
+
+    A configuration is 'noisy' when its repetitions differ by more than `threshold` percent
+    ((max - min) / min). If the SEQUENTIAL baseline of a laptop/workload is noisy, every speedup
+    on that laptop/workload is uncertain, because they are all divided by that baseline.
+    """
+    if s is None or s.empty or "spread_percent" not in s:
+        return []
+    out = []
+    for _, r in s[(s["implementation"] == "sequential") & (s["spread_percent"] > threshold)].iterrows():
+        out.append("%s (%s): the sequential baseline varied by %.0f%% between repetitions (%.4f s to %.4f s), "
+                   "so ALL speedups on this laptop/workload are uncertain. Repeat the benchmark on a quieter machine."
+                   % (r["laptop_id"], r["workload"], r["spread_percent"], r["min_s"], r["max_s"]))
+    others = s[(s["implementation"] != "sequential") & (s["spread_percent"] > threshold)]
+    for (lap, wl), g in others.groupby(["laptop_id", "workload"]):
+        out.append("%s (%s): %d of %d parallel configurations are noisy (repetitions differ by more than %.0f%%)."
+                   % (lap, wl, len(g), int((s[(s["laptop_id"] == lap) & (s["workload"] == wl)]["implementation"] != "sequential").sum()),
+                      threshold))
+    return out

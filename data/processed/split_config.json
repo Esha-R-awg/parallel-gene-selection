@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "test_size": 0.2,
+  "stratified": true,
+  "n_samples_total": 801,
+  "n_train": 640,
+  "n_test": 161,
+  "n_genes": 20531,
+  "class_to_int": {
+    "BRCA": 0,
+    "COAD": 1,
+    "KIRC": 2,
+    "LUAD": 3,
+    "PRAD": 4
+  },
+  "train_class_counts": {
+    "BRCA": 240,
+    "COAD": 62,
+    "KIRC": 116,
+    "LUAD": 113,
+    "PRAD": 109
+  },
+  "test_class_counts": {
+    "BRCA": 60,
+    "COAD": 16,
+    "KIRC": 30,
+    "LUAD": 28,
+    "PRAD": 27
+  }
+}
