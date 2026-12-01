@@ -1,0 +1,19 @@
+CLASSIFICATION REPORT
+=====================
+Model: RandomForestClassifier (200 trees, random seed 42)
+Selected genes (K): 100
+Evaluated once on the held-out test set: 161 samples (laptop: hp_i5)
+
+class       precision     recall   f1-score    support
+BRCA           0.9677     1.0000     0.9836         60
+COAD           1.0000     1.0000     1.0000         16
+KIRC           1.0000     1.0000     1.0000         30
+LUAD           1.0000     0.9286     0.9630         28
+PRAD           1.0000     1.0000     1.0000         27
+
+accuracy                             0.9876        161
+macro avg      0.9935     0.9857     0.9893        161
+weighted       0.9880     0.9876     0.9874        161
+
+One test sample = 0.62% accuracy. Training time 0.50 s, prediction time 0.121 s.
+Academic experiment - not a clinically validated diagnostic system.

@@ -1,0 +1,15 @@
+{
+  "laptop_id": "hp_i5",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "physical_cores": 6,
+  "logical_processors": 12,
+  "ram_gb": 7.6,
+  "operating_system": "Ubuntu 22.04.1 LTS (5.15.167.4-microsoft-standard-WSL2) [WSL2]",
+  "compiler_version": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "openmp_support": "OpenMP 4.5 (_OPENMP=201511)",
+  "mpi_version": "mpirun (Open MPI) 4.1.2",
+  "python_version": "3.10.12",
+  "python_libraries": "numpy 2.2.6, pandas 2.3.3, scikit-learn 1.7.2",
+  "cpu_governor": "unavailable",
+  "power_and_execution_notes": "plugged in, performance mode"
+}

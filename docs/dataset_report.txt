@@ -1,0 +1,44 @@
+Files found under data/raw:
+  .gitkeep                                   0.0 KB
+  data.csv                              201353.7 KB
+  labels.csv                                12.4 KB
+
+--- data.csv ---
+shape (rows x columns): (801, 20531)
+first 3 row ids   : ['sample_0', 'sample_1', 'sample_2']
+first 3 col names : ['gene_0', 'gene_1', 'gene_2']
+dtypes            : {dtype('float64'): 20531}
+--- labels.csv ---
+shape: (801, 1) | columns: ['Class']
+first 3 rows:
+         Class
+sample_0  PRAD
+sample_1  LUAD
+sample_2  PRAD
+
+Orientation: samples are ROWS, genes are COLUMNS (matches labels.csv row count).
+ids identical in both files (same order): True
+
+--- content checks ---
+missing values in X : 0
+missing values in y : 0
+duplicate sample rows: 0
+constant genes (zero variance): 267
+all-zero genes               : 267
+value range: min=0.0000 max=20.7788 mean=6.4433
+
+class distribution:
+Class
+BRCA    300
+KIRC    146
+LUAD    141
+PRAD    136
+COAD     78
+
+--- comparison with first-review PPT ---
+samples : 801 (PPT: 801) OK
+genes   : 20531 (PPT: 20531) OK
+classes : 5 (PPT: 5) OK
+labels  : ['BRCA', 'COAD', 'KIRC', 'LUAD', 'PRAD'] OK
+
+Patient-wise split note: sample ids look like ['sample_0', 'sample_1']. If they are anonymous (e.g. sample_0 ... sample_800) there is NO patient id column, so a patient-wise split cannot be done and this must be stated as a limitation.

@@ -1,0 +1,15 @@
+{
+  "laptop_id": "hp_i7",
+  "cpu_model": "11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz",
+  "physical_cores": 4,
+  "logical_processors": 8,
+  "ram_gb": 7.6,
+  "operating_system": "Ubuntu 26.04.1 LTS (6.18.40.1-microsoft-standard-WSL2) [WSL2]",
+  "compiler_version": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "openmp_support": "OpenMP 4.5 (_OPENMP=201511)",
+  "mpi_version": "unavailable",
+  "python_version": "3.14.4",
+  "python_libraries": "numpy 2.5.4, pandas 3.0.6, scikit-learn 1.9.1",
+  "cpu_governor": "unavailable",
+  "power_and_execution_notes": "plugged in, performance mode"
+}
