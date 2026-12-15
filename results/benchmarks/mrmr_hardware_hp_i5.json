@@ -1,0 +1,8 @@
+{
+  "laptop_id": "hp_i5",
+  "logical_cores": 12,
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "k": 50,
+  "reps": 5
+}
